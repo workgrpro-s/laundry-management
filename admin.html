@@ -13,6 +13,7 @@
 }
 
 :root {
+  
     --primary: #0F766E;
     --primary-light: #14B8A6;
     --secondary: #0284C7;
@@ -41,7 +42,7 @@ body {
 }
 
 
-/* =========================== الهيدر =========================== */
+
 
 .header {
     background: linear-gradient(135deg, #0F766E, #155E75, #0284C7);
@@ -70,7 +71,7 @@ body {
 }
 
 
-/* =========================== الحاوية والشريط العلوي =========================== */
+
 
 .container {
     max-width: 1200px;
@@ -111,7 +112,7 @@ body {
 }
 
 
-/* =========================== الجدول =========================== */
+
 
 .table-container {
     overflow-x: auto;
@@ -141,7 +142,7 @@ tbody tr:hover {
 }
 
 
-/* =========================== الحالات =========================== */
+
 
 .status {
     padding: 5px 12px;
@@ -167,7 +168,7 @@ tbody tr:hover {
 }
 
 
-/* =========================== أزرار الإجراءات =========================== */
+/* أزرار الإجراءات  */
 
 .action-btn {
     border: none;
@@ -179,37 +180,31 @@ tbody tr:hover {
     margin-bottom: 5px;
     font-weight: bold;
 }
-
 .view-btn {
     background: #2563EB;
 }
-
 .toggle-btn {
-    background: #14B8A6;
+       background: #14B8A6;
 }
-
 .stop-btn {
-    background: #B91C1C;
+      background: #B91C1C;
 }
-
 .renew-btn {
-    background: #D97706;
+         background: #D97706;
 }
-
 .branch-btn {
-    background: #0284C7;
+     background: #0284C7;
 }
-
 .delete-btn {
-    background: #B91C1C;
+  background: #B91C1C;
 }
-
 .edit-btn {
-    background: #256;
+   
+  background: #256;
 }
 
 
-/* =========================== النوافذ (Modals) =========================== */
+
 
 .modal {
     display: none;
@@ -223,7 +218,7 @@ tbody tr:hover {
     backdrop-filter: blur(4px);
 }
 
-/* ترتيب ظهور النوافذ (الأعلى يظهر فوق) */
+
 
 #branchesModal {
     z-index: 1000;
@@ -247,11 +242,11 @@ tbody tr:hover {
 
 .modal-box {
     background: #fff;
-    width: 100%;
-    max-width: 500px;
-    padding: 25px;
-    border-radius: 18px;
-    max-height: 90vh;
+width: 100%;
+max-width: 500px;
+padding: 25px;
+border-radius: 18px;
+max-height: 90vh;
     overflow-y: auto;
     box-shadow: var(--shadow-lg);
 }
@@ -262,7 +257,7 @@ tbody tr:hover {
 }
 
 
-/* =========================== النماذج =========================== */
+
 
 .form-group {
     margin-bottom: 15px;
@@ -317,27 +312,28 @@ tbody tr:hover {
 }
 
 .save-btn {
-    width: 100%;
-    padding: 13px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+width: 100%;
+padding: 13px;
+background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: #fff;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
+       border: none;
+       border-radius: 10px;
+        cursor: pointer;
+         font-size: 16px;
+          font-weight: bold;
 }
 
 .close-btn {
-    width: 100%;
-    padding: 11px;
-    margin-top: 10px;
-    background: #F1F5F9;
-    color: var(--text);
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
+      width: 100%;
+       padding: 11px;
+    
+margin-top: 10px;
+     background: #F1F5F9;
+       color: var(--text);
+        border: none;
+         border-radius: 10px;
+cursor: pointer;
+font-weight: bold;
 }
 
 #message {
@@ -347,7 +343,7 @@ tbody tr:hover {
 }
 
 
-/* =========================== تجديد الاشتراك =========================== */
+
 
 .subscription-options {
     display: grid;
@@ -357,14 +353,14 @@ tbody tr:hover {
 }
 
 .subscription-btn {
-    border: 2px solid var(--primary);
-    background: #fff;
+border: 2px solid var(--primary);
+background: #fff;
     color: var(--primary);
-    padding: 18px 10px;
-    border-radius: 12px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
+      padding: 18px 10px;
+       border-radius: 12px;
+        font-size: 17px;
+        font-weight: bold;
+cursor: pointer;
 }
 
 .subscription-btn.selected {
@@ -380,33 +376,33 @@ tbody tr:hover {
 }
 
 
-/* =========================== الفروع =========================== */
+
 
 .branch-list {
     margin-top: 15px;
 }
 
 .branch-item {
-    background: #F8FAFC;
-    border: 1px solid var(--border);
+background: #F8FAFC;
+     border: 1px solid var(--border);
     padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 8px;
+      border-radius: 10px;
+     margin-bottom: 8px;
 }
 
 
-/* =========================== الباقات =========================== */
+
 
 .packages-section {
     margin-top: 35px;
 }
 
 .packages-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+      display: flex;
+        justify-content: space-between;
+align-items: center;
     gap: 15px;
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 .packages-header h2 {
@@ -421,10 +417,8 @@ tbody tr:hover {
 }
 
 .package-card {
-    background: #fff;
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
+  background: #fff;
+   border: 2px solid var(--border);    border-radius: 16px;  padding: 20px;
     box-shadow: var(--shadow);
     position: relative;
 }
@@ -495,7 +489,7 @@ tbody tr:hover {
 }
 
 
-/* =========================== نافذة إدارة الباقات =========================== */
+/* نافذة إدارة الباقات*/
 
 .packages-modal-box {
     max-width: 1000px;
@@ -535,7 +529,7 @@ tbody tr:hover {
 }
 
 
-/* =========================== الشاشات الصغيرة =========================== */
+
 
 @media (max-width: 900px) {
 
@@ -601,6 +595,104 @@ tbody tr:hover {
 
 }
 
+
+
+#creationReceiptModal {
+    z-index: 1200;
+}
+
+.receipt-box {
+    max-width: 420px;
+}
+
+.receipt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.receipt-actions button {
+    flex: 1;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.receipt-print-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+}
+
+.receipt-close-btn {
+    background: #F1F5F9;
+    color: var(--text);
+}
+
+
+
+
+.receipts-list-box {
+    max-width: 620px;
+}
+
+#receiptsSearch {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+#receiptsList {
+    max-height: 55vh;
+    overflow-y: auto;
+    margin-top: 14px;
+}
+
+.receipt-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.receipt-item:hover {
+    background: #F0FDFA;
+    border-color: var(--primary-light);
+}
+
+.receipt-item-main strong {
+    display: block;
+    color: var(--dark);
+}
+
+.receipt-item-main small {
+    color: var(--muted);
+}
+
+.receipt-item-price {
+    font-weight: bold;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+
+.receipt-whatsapp-btn {
+    background: #25D366;
+    color: #fff;
+}
+
 </style>
 </head>
 <body>
@@ -614,7 +706,10 @@ tbody tr:hover {
 
     <div class="top-bar">
         <h2>المغاسل</h2>
-        <button class="add-btn" onclick="openAddLaundry()">➕ إضافة مغسلة / فرع</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button class="add-btn" onclick="openReceiptsList()">🧾 الإيصالات</button>
+    <button class="add-btn" onclick="openAddLaundry()">➕ إضافة مغسلة / فرع</button>
+</div>
     </div>
 
     <div class="card">
@@ -646,10 +741,10 @@ tbody tr:hover {
     </section>
 
 </div>
-<!-- ===================== نهاية container ===================== -->
 
 
-<!-- نافذة فروع المغسلة (مرة واحدة فقط) -->
+
+
 <div id="branchesModal" class="modal">
     <div class="modal-box">
         <h2 style="margin-top:0;">🏢 فروع المغسلة</h2>
@@ -661,7 +756,7 @@ tbody tr:hover {
 </div>
 
 
-<!-- نافذة إدارة الباقات (مرة واحدة فقط) -->
+
 <div id="packagesModal" class="modal">
     <div class="modal-box packages-modal-box">
         <div class="packages-modal-header">
@@ -676,7 +771,7 @@ tbody tr:hover {
 </div>
 
 
-<!-- نافذة إضافة صاحب مغسلة / فرع -->
+
 <div id="laundryModal" class="modal">
     <div class="modal-box">
 
@@ -753,7 +848,7 @@ tbody tr:hover {
 
     </div>
 </div>
-<!-- ===== تم إغلاق laundryModal بشكل صحيح، وما بعده نوافذ مستقلة ===== -->
+
 
 
 <!-- نافذة تجديد الاشتراك -->
@@ -769,7 +864,7 @@ tbody tr:hover {
 </div>
 
 
-<!-- نافذة إضافة / تعديل باقة (بعد packagesModal ليظهر فوقها) -->
+
 <div id="packageModal" class="modal">
     <div class="modal-box">
         <h2 id="packageModalTitle">➕ إضافة باقة</h2>
@@ -807,6 +902,74 @@ tbody tr:hover {
         <button class="save-btn" onclick="savePackage()">💾 حفظ الباقة</button>
         <button class="close-btn" onclick="closePackageModal()">إلغاء</button>
         <div id="packageMessage" style="margin-top:15px;text-align:center;line-height:1.7;"></div>
+    </div>
+</div>
+
+<!-- نافذة الإيصالات -->
+<div id="receiptsListModal" class="modal">
+    <div class="modal-box receipts-list-box">
+
+        <h2>🧾 الإيصالات</h2>
+
+        <input
+            type="text"
+            id="receiptsSearch"
+            placeholder="🔍 ابحث برقم الإيصال أو المغسلة أو المسؤول أو الجوال أو البريد..."
+            autocomplete="off">
+
+        <div id="receiptsList"></div>
+
+        <button type="button" class="close-btn" onclick="closeReceiptsList()">
+            ✕ إغلاق
+        </button>
+
+    </div>
+</div>
+
+
+<div id="creationReceiptModal" class="modal">
+    <div class="modal-box receipt-box">
+        
+        <div id="creationReceiptPrint"></div>
+        
+        <div class="receipt-actions">
+    <button type="button" class="receipt-print-btn" onclick="printCreationReceipt()">🖨️ طباعة</button>
+    <button type="button" class="receipt-whatsapp-btn" onclick="sendReceiptWhatsApp()">📱 واتساب</button>
+    <button type="button" class="receipt-close-btn" onclick="closeCreationReceipt()">إغلاق</button>
+</div>
+        
+    </div>
+</div>
+
+<div id="editLaundryModal" class="modal">
+    <div class="modal-box">
+        
+        <h2>✏️ تعديل بيانات المغسلة</h2>
+        
+        <div class="form-group">
+            <label>اسم المغسلة</label>
+            <input type="text" id="editLaundryName">
+        </div>
+        
+        <div class="form-group">
+            <label>اسم المسؤول</label>
+            <input type="text" id="editOwnerName">
+        </div>
+        
+        <div class="form-group">
+            <label>رقم الجوال</label>
+            <input type="tel" id="editOwnerPhone" placeholder="05xxxxxxxx">
+        </div>
+        
+        <div style="background:#F0FDFA;border:1px solid #99F6E4;color:#0F766E;padding:13px;border-radius:10px;margin-bottom:15px;line-height:1.8;font-size:14px;">
+            📌 أي تغيير في الاسم أو الجوال يتحدث في بيانات المغسلة وفي إيصالاتها المحفوظة.
+        </div>
+        
+        <button class="save-btn" onclick="saveLaundryEdit()">💾 حفظ التعديل</button>
+        <button class="close-btn" onclick="closeEditLaundry()">إلغاء</button>
+        
+        <div id="editLaundryMessage" style="margin-top:15px;text-align:center;line-height:1.7;"></div>
+        
     </div>
 </div>
 
@@ -848,6 +1011,430 @@ const defaultPackages = {
     month6: { name: "6 أشهر",       price: 0, durationType: "subscription", durationMonths: 6,  durationDays: 0, maxBranches: 1, active: true, sortOrder: 4 },
     year1:  { name: "سنة",          price: 0, durationType: "subscription", durationMonths: 12, durationDays: 0, maxBranches: 1, active: true, sortOrder: 5 }
 };
+
+
+
+/* ======== إيصال إنشاء المغسلة ========= */
+
+async function findPackageForDuration(durationType, durationMonths) {
+    
+    try {
+        
+        const snapshot = await get(ref(db, "packages"));
+        
+        if (!snapshot.exists()) return null;
+        
+        const match = Object.values(snapshot.val())
+            .filter(p => p && p.active !== false)
+            .sort((a, b) =>
+                Number(a.sortOrder || 999) - Number(b.sortOrder || 999)
+            )
+            .find(p =>
+                durationType === "trial" ?
+                p.durationType === "trial" :
+                (
+                    p.durationType !== "trial" &&
+                    Number(p.durationMonths) === Number(durationMonths)
+                )
+            );
+        
+        return match ?
+            { name: match.name || "", price: Number(match.price || 0) } :
+            null;
+        
+    } catch (error) {
+        
+        console.error("Package lookup error:", error);
+        
+        return null;
+    }
+}
+
+function buildCreationReceiptHtml(r) {
+    
+    const fmtDate = (d) =>
+        new Date(d).toLocaleDateString("ar-SA");
+    
+    const row = (label, value) => `
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #E2E8F0;font-size:14px;">
+            <span style="color:#64748B;">${label}</span>
+            <strong style="color:#0F172A;text-align:left;word-break:break-word;">${escapeHtml(value)}</strong>
+        </div>
+    `;
+    
+    const durationText =
+        r.durationType === "trial" ?
+        "تجربة مجانية - 7 أيام" :
+        getDurationText({
+            durationType: r.durationType,
+            durationMonths: r.durationMonths
+        });
+    
+    const packageRows = r.packageInfo ?
+        `
+            ${r.packageInfo.name ? row("الباقة", r.packageInfo.name) : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px;background:#F0FDFA;border-radius:10px;font-weight:bold;color:#0F766E;font-size:17px;">
+                <span>المبلغ</span>
+                <span>${r.packageInfo.price.toLocaleString("ar-SA")} ريال</span>
+            </div>
+        ` :
+        "";
+    
+    return `
+    <div dir="rtl" style="font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;color:#334155;">
+
+        <div style="text-align:center;border-bottom:2px dashed #CBD5E1;padding-bottom:14px;margin-bottom:12px;">
+            <div style="font-size:34px;">🧾</div>
+            <h2 style="margin:4px 0;color:#0F766E;">إيصال تفعيل اشتراك نظام إدارة مغسلة ملابس</h2>
+            <div style="font-size:13px;color:#64748B;">
+                رقم الإيصال: <strong>${escapeHtml(r.receiptNo)}</strong>
+            </div>
+            <div style="font-size:13px;color:#64748B;">
+                ${fmtDate(r.createdAt)}
+            </div>
+        </div>
+
+        ${row("اسم المغسلة", r.laundryName)}
+        ${row("المسؤول", r.ownerName)}
+        ${r.ownerPhone ? row("الجوال", r.ownerPhone) : ""}
+        ${row("البريد الإلكتروني", r.ownerEmail)}
+        ${row("نوع الاشتراك", durationText)}
+        ${row("بداية الاشتراك", fmtDate(r.startDate))}
+        ${row("نهاية الاشتراك", fmtDate(r.endDate))}
+
+        ${packageRows}
+
+        <div style="text-align:center;color:#64748B;font-size:13px;margin-top:14px;line-height:1.8;">
+            شكراً لاختياركم منصة إدارة المغاسل 🌷
+        </div>
+
+    </div>
+    `;
+}
+
+let currentReceipt = null;
+
+function displayReceipt(r) {
+    
+    currentReceipt = r;
+    
+    document.getElementById("creationReceiptPrint").innerHTML =
+        buildCreationReceiptHtml(r);
+    
+    document.getElementById("creationReceiptModal")
+        .style.display = "flex";
+}
+
+window.sendReceiptWhatsApp = function() {
+    
+    const r = currentReceipt;
+    
+    if (!r) return;
+    
+    let phone = String(r.ownerPhone || "").replace(/\D/g, "");
+    
+    if (!phone) {
+        alert("رقم جوال المسؤول غير موجود في هذا الإيصال");
+        return;
+    }
+    
+    if (phone.startsWith("05")) {
+        phone = "966" + phone.substring(1);
+    } else if (phone.startsWith("5")) {
+        phone = "966" + phone;
+    }
+    
+    const fmt = (d) => new Date(d).toLocaleDateString("ar-SA");
+    
+    const durationText =
+        r.durationType === "trial" ?
+        "تجربة مجانية - 7 أيام" :
+        getDurationText({
+            durationType: r.durationType,
+            durationMonths: r.durationMonths
+        });
+    
+    let text =
+        "🧾 *إيصال تفعيل اشتراك*\n" +
+        "━━━━━━━━━━━━━━\n" +
+        "🔢 رقم الإيصال: " + r.receiptNo + "\n" +
+        "📅 التاريخ: " + fmt(r.createdAt) + "\n\n" +
+        "🏢 المغسلة: " + r.laundryName + "\n" +
+        "👤 المسؤول: " + r.ownerName + "\n" +
+        "📦 نوع الاشتراك: " + durationText + "\n" +
+        "📅 البداية: " + fmt(r.startDate) + "\n" +
+        "📅 النهاية: " + fmt(r.endDate) + "\n";
+    
+    if (r.packageInfo) {
+        text += "💰 المبلغ: " +
+            Number(r.packageInfo.price).toLocaleString("ar-SA") +
+            " ريال\n";
+    }
+    
+    text +=
+        "━━━━━━━━━━━━━━\n" +
+        "🙏 شكراً لاختياركم منصة إدارة المغاسل 🌷";
+    
+    window.open(
+        "https://wa.me/" + phone + "?text=" + encodeURIComponent(text),
+        "_blank"
+    );
+};
+
+async function showCreationReceipt(data) {
+    
+    const packageInfo =
+        await findPackageForDuration(
+            data.durationType,
+            data.durationMonths
+        );
+    
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    
+    const receiptNo =
+        "RC-" +
+        now.getFullYear() +
+        pad(now.getMonth() + 1) +
+        pad(now.getDate()) +
+        "-" +
+        String(data.uid).slice(0, 4).toUpperCase();
+    
+    const receipt = {
+        receiptNo,
+        createdAt: now.toISOString(),
+        uid: data.uid,
+        laundryName: data.laundryName,
+        ownerName: data.ownerName,
+        ownerPhone: data.ownerPhone || "",
+        ownerEmail: data.ownerEmail,
+        durationType: data.durationType,
+        durationMonths: data.durationMonths,
+        startDate: data.startDate.toISOString(),
+        endDate: data.endDate.toISOString(),
+        packageName: packageInfo ? packageInfo.name : "",
+        price: packageInfo ? packageInfo.price : null
+    };
+    
+
+    try {
+        
+        await set(push(ref(db, "receipts")), receipt);
+        
+    } catch (error) {
+        
+        console.error("Save receipt error:", error);
+        
+        alert("⚠️ تعذر حفظ الإيصال في قاعدة البيانات، لكنه ظاهر للطباعة.");
+    }
+    
+    displayReceipt({ ...receipt, packageInfo });
+}
+
+window.closeCreationReceipt = function() {
+    
+    document.getElementById("creationReceiptModal")
+        .style.display = "none";
+};
+
+window.printCreationReceipt = function() {
+    
+    const content =
+        document.getElementById("creationReceiptPrint");
+    
+    if (!content) return;
+    
+    const w = window.open(
+        "",
+        "_blank",
+        "width=480,height=720"
+    );
+    
+    if (!w) {
+        alert("اسمح بالنوافذ المنبثقة للطباعة");
+        return;
+    }
+    
+    w.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إيصال</title>
+<style>
+    body { margin: 0; padding: 20px; font-family: 'Cairo','Segoe UI',Tahoma,Arial,sans-serif; }
+    @page { margin: 10mm; }
+</style>
+</head>
+<body>
+${content.innerHTML}
+<script>
+    window.onload = function () {
+        setTimeout(function () { window.print(); }, 400);
+    };
+<\/script>
+</body>
+</html>`);
+    
+    w.document.close();
+};
+
+document.addEventListener("click", function(event) {
+    
+    const modal =
+        document.getElementById("creationReceiptModal");
+    
+    if (modal && event.target === modal) {
+        closeCreationReceipt();
+    }
+    
+});
+
+
+
+
+
+let allReceipts = [];
+
+function renderReceiptsList() {
+
+    const listEl = document.getElementById("receiptsList");
+
+    const query =
+        document.getElementById("receiptsSearch")
+            .value.trim().toLowerCase();
+
+    if (allReceipts.length === 0) {
+
+        listEl.innerHTML =
+            `<div class="empty-packages">لا توجد إيصالات حتى الآن</div>`;
+
+        return;
+    }
+
+    const filtered = allReceipts.filter(r =>
+        [
+            r.receiptNo,
+            r.laundryName,
+            r.ownerName,
+            r.ownerPhone,
+            r.ownerEmail
+        ]
+            .join(" ")
+            .toLowerCase()
+            .includes(query)
+    );
+
+    if (filtered.length === 0) {
+
+        listEl.innerHTML =
+            `<div class="empty-packages">🔍 لا توجد نتائج مطابقة</div>`;
+
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(r => `
+
+        <div class="receipt-item" onclick="openSavedReceipt('${r.id}')">
+
+            <div class="receipt-item-main">
+                <strong>${escapeHtml(r.laundryName || "-")}</strong>
+                <small>
+                    ${escapeHtml(r.receiptNo || "")}
+                    •
+                    ${escapeHtml(r.ownerName || "")}
+                    •
+                    ${new Date(r.createdAt).toLocaleDateString("ar-SA")}
+                </small>
+            </div>
+
+            <div class="receipt-item-price">
+                ${
+                    r.price !== null && r.price !== undefined
+                        ? Number(r.price).toLocaleString("ar-SA") + " ريال"
+                        : "-"
+                }
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+window.openReceiptsList = async function () {
+
+    const listEl = document.getElementById("receiptsList");
+
+    document.getElementById("receiptsSearch").value = "";
+
+    listEl.innerHTML =
+        `<div class="empty-packages">جاري تحميل الإيصالات...</div>`;
+
+    document.getElementById("receiptsListModal")
+        .style.display = "flex";
+
+    try {
+
+        const snapshot = await get(ref(db, "receipts"));
+
+        allReceipts = snapshot.exists()
+            ? Object.entries(snapshot.val())
+                .map(([id, r]) => ({ id, ...r }))
+            : [];
+
+
+        allReceipts.sort(
+            (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+        );
+
+        renderReceiptsList();
+
+    } catch (error) {
+
+        console.error("Load receipts error:", error);
+
+        listEl.innerHTML =
+            `<div class="empty-packages" style="color:#B91C1C;">❌ تعذر تحميل الإيصالات</div>`;
+    }
+};
+
+window.openSavedReceipt = function (id) {
+
+    const r = allReceipts.find(item => item.id === id);
+
+    if (!r) return;
+
+    const hasPrice =
+        r.price !== null && r.price !== undefined;
+
+    displayReceipt({
+        ...r,
+        packageInfo: hasPrice
+            ? { name: r.packageName || "", price: Number(r.price) }
+            : null
+    });
+};
+
+window.closeReceiptsList = function () {
+
+    document.getElementById("receiptsListModal")
+        .style.display = "none";
+};
+
+document.getElementById("receiptsSearch")
+    .addEventListener("input", renderReceiptsList);
+
+document.addEventListener("click", function (event) {
+
+    const modal = document.getElementById("receiptsListModal");
+
+    if (modal && event.target === modal) {
+        closeReceiptsList();
+    }
+
+});
+
+
+
 
 function escapeHtml(value) {
     return String(value)
@@ -895,13 +1482,13 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
-/* إغلاق نافذة إضافة مغسلة بالنقر على الخلفية */
+
 document.addEventListener("click", function (event) {
     const modal = document.getElementById("laundryModal");
     if (modal && event.target === modal) modal.style.display = "none";
 });
 
-/* =========================== الباقات =========================== */
+/* == الباقات == */
 
 async function initializePackages() {
     try {
@@ -1118,7 +1705,7 @@ window.closePackageModal = function () {
     selectedPackageId = null;
 };
 
-/* =========================== إضافة مغسلة / فرع =========================== */
+/* ========== إضافة مغسلة / فرع ========== */
 
 window.selectCreateType = function (type) {
     createType = type;
@@ -1328,9 +1915,22 @@ async function createNewOwner() {
         message.style.color = "#16A34A";
         message.textContent = "✅ تم إنشاء العميل بنجاح، وتم إرسال رسالة إلى بريده لتعيين كلمة المرور";
 
-        clearOwnerForm();
+                clearOwnerForm();
         await loadLaundries();
-        setTimeout(() => closeAddLaundry(), 1800);
+        
+        closeAddLaundry();
+        
+        await showCreationReceipt({
+            uid,
+            laundryName,
+            ownerName,
+            ownerPhone,
+            ownerEmail,
+            durationType,
+            durationMonths,
+            startDate,
+            endDate
+        });
     } catch (error) {
         console.error("Create owner error:", error);
         try { await signOut(secondaryAuth); } catch (e) { console.error(e); }
@@ -1403,7 +2003,7 @@ async function createNewBranch() {
     }
 }
 
-/* =========================== عرض المغاسل =========================== */
+/* ========== عرض المغاسل =========== */
 
 async function loadLaundries() {
     const table = document.getElementById("laundryTable");
@@ -1442,6 +2042,7 @@ async function loadLaundries() {
                 <td><span class="status ${statusClass}">${statusText}</span></td>
                 <td>
                     <button class="action-btn view-btn" onclick="viewLaundry('${laundryId}')">👁️ عرض</button>
+                    <button class="action-btn edit-btn" onclick="editLaundry('${laundryId}')">✏️ تعديل</button>
                     <button class="action-btn ${isActive ? "stop-btn" : "toggle-btn"}" onclick="toggleLaundry('${laundryId}', ${isActive})">
                         ${isActive ? "🔴 إيقاف" : "🟢 تفعيل"}
                     </button>
@@ -1464,7 +2065,7 @@ document.getElementById("laundrySearch").addEventListener("input", function () {
     });
 });
 
-/* =========================== الفروع =========================== */
+
 
 window.viewBranches = async function (laundryId) {
     try {
@@ -1557,7 +2158,7 @@ window.deleteBranch = async function (laundryId, branchId) {
     }
 };
 
-/* =========================== عرض بيانات مغسلة =========================== */
+
 
 window.viewLaundry = async function (laundryId) {
     try {
@@ -1621,7 +2222,7 @@ window.toggleLaundry = async function (laundryId, currentStatus) {
     }
 };
 
-/* =========================== تجديد الاشتراك =========================== */
+
 
 window.renewSubscription = async function (laundryId) {
     selectedLaundryId = laundryId;
@@ -1771,7 +2372,7 @@ window.confirmRenewSubscription = async function () {
     }
 };
 
-/* =========================== حذف المغاسل =========================== */
+
 
 window.deleteLaundry = async function (laundryId) {
     try {
@@ -1799,7 +2400,141 @@ window.deleteLaundry = async function (laundryId) {
     }
 };
 
-/* =========================== أدوات مساعدة =========================== */
+let editingLaundryId = null;
+let editingLaundryOriginal = null;
+
+window.editLaundry = async function(laundryId) {
+    try {
+        const snapshot = await get(ref(db, `laundries/${laundryId}`));
+        
+        if (!snapshot.exists()) {
+            alert("المغسلة غير موجودة");
+            return;
+        }
+        
+        const laundry = snapshot.val();
+        
+        editingLaundryId = laundryId;
+        editingLaundryOriginal = laundry;
+        
+        document.getElementById("editLaundryName").value = laundry.name || "";
+        document.getElementById("editOwnerName").value = laundry.ownerName || "";
+        document.getElementById("editOwnerPhone").value = laundry.phone || "";
+        document.getElementById("editLaundryMessage").textContent = "";
+        
+        document.getElementById("editLaundryModal").style.display = "flex";
+    } catch (error) {
+        console.error(error);
+        alert("❌ تعذر تحميل بيانات المغسلة");
+    }
+};
+
+window.closeEditLaundry = function() {
+    document.getElementById("editLaundryModal").style.display = "none";
+    editingLaundryId = null;
+    editingLaundryOriginal = null;
+};
+
+window.saveLaundryEdit = async function() {
+    const message = document.getElementById("editLaundryMessage");
+    const old = editingLaundryOriginal;
+    
+    if (!editingLaundryId || !old) return;
+    
+    const name = document.getElementById("editLaundryName").value.trim();
+    const ownerName = document.getElementById("editOwnerName").value.trim();
+    const phone = document.getElementById("editOwnerPhone").value.trim();
+    
+    if (!name) {
+        message.style.color = "#B91C1C";
+        message.textContent = "اكتب اسم المغسلة";
+        return;
+    }
+    
+    if (!ownerName) {
+        message.style.color = "#B91C1C";
+        message.textContent = "اكتب اسم المسؤول";
+        return;
+    }
+    
+    const nameChanged = name !== (old.name || "");
+    const ownerChanged = ownerName !== (old.ownerName || "");
+    const phoneChanged = phone !== (old.phone || "");
+    
+    if (!nameChanged && !ownerChanged && !phoneChanged) {
+        message.style.color = "#64748B";
+        message.textContent = "لا يوجد تغيير للحفظ";
+        return;
+    }
+    
+    try {
+        message.style.color = "#2563EB";
+        message.textContent = "جاري حفظ التعديل...";
+        
+        const laundryUpdates = {};
+        
+        if (nameChanged) laundryUpdates.name = name;
+        if (ownerChanged) laundryUpdates.ownerName = ownerName;
+        if (phoneChanged) laundryUpdates.phone = phone;
+        
+        const mainBranch =
+            old.mainBranchId && old.branches ?
+            old.branches[old.mainBranchId] :
+            null;
+        
+        if (mainBranch) {
+            
+            if (nameChanged && (mainBranch.name || "") === (old.name || "")) {
+                laundryUpdates[`branches/${old.mainBranchId}/name`] = name;
+            }
+            
+            if (phoneChanged && (mainBranch.phone || "") === (old.phone || "")) {
+                laundryUpdates[`branches/${old.mainBranchId}/phone`] = phone;
+            }
+        }
+        
+        await update(ref(db, `laundries/${editingLaundryId}`), laundryUpdates);
+        
+        const receiptsSnapshot = await get(ref(db, "receipts"));
+        const receiptUpdates = {};
+        let receiptsCount = 0;
+        
+        if (receiptsSnapshot.exists()) {
+            
+            Object.entries(receiptsSnapshot.val()).forEach(([key, receipt]) => {
+                
+                if (!receipt || receipt.uid !== editingLaundryId) return;
+                
+                receiptsCount++;
+                
+                if (nameChanged) receiptUpdates[`${key}/laundryName`] = name;
+                if (ownerChanged) receiptUpdates[`${key}/ownerName`] = ownerName;
+                if (phoneChanged) receiptUpdates[`${key}/ownerPhone`] = phone;
+            });
+        }
+        
+        if (receiptsCount > 0) {
+            await update(ref(db, "receipts"), receiptUpdates);
+        }
+        
+        message.style.color = "#16A34A";
+        message.textContent = `✅ تم التعديل وتحديث ${receiptsCount} إيصال`;
+        
+        await loadLaundries();
+        
+        setTimeout(() => closeEditLaundry(), 900);
+    } catch (error) {
+        console.error("Edit laundry error:", error);
+        message.style.color = "#B91C1C";
+        message.textContent = "❌ تعذر حفظ التعديل: " + error.message;
+    }
+};
+
+document.addEventListener("click", function(event) {
+    const modal = document.getElementById("editLaundryModal");
+    if (modal && event.target === modal) closeEditLaundry();
+});
+
 
 function clearOwnerForm() {
     document.getElementById("laundryName").value = "";
