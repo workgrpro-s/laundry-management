@@ -2296,6 +2296,63 @@ const productNamesEn = {
     88: 'Car Cover'
 };
 
+
+const PRODUCT_ICONS = {
+    1: '👘', 2: '🧣', 3: '🧣', 4: '👖', 5: '👔', 6: '🧥', 7: '👗', 8: '🛏️', 9: '🛏️', 10: '🛏️',
+    11: '🟫', 12: '🥻', 13: '👶', 14: '🛏️', 15: '🪟', 16: '🧥', 17: '🥼', 18: '🤵', 19: '🎽', 20: '🩲',
+    21: '🧦', 22: '🧢', 23: '👜', 24: '🍽️', 25: '🛁', 26: '🧖', 27: '🛏️', 28: '🛋️', 29: '🚗', 30: '🛏️',
+    31: '👕', 32: '🩳', 33: '👗', 34: '👚', 35: '🧣', 36: '🧕', 37: '🧣', 38: '👗', 39: '👰', 40: '🤵',
+    41: '🛏️', 42: '🛏️', 43: '🛏️', 47: '👔', 48: '🧤', 49: '🦺', 50: '👟',
+    51: '🧼', 52: '♨️', 53: '🧽', 54: '🛋️', 55: '🛏️', 56: '🪟', 57: '👟', 58: '👜', 59: '🧥', 60: '🥼',
+    61: '✨', 62: '🌸', 63: '📦', 64: '🧹', 65: '⚡', 66: '🧥', 67: '🧥', 68: '🧢',
+    71: '🎖️', 72: '🪖', 73: '👶', 74: '🎽', 75: '👗', 76: '👰', 77: '🪟', 78: '🍽️', 79: '🪑', 80: '🛋️',
+    81: '🟫', 82: '🟫', 83: '🪟', 84: '🧸', 85: '🧸', 86: '🛋️', 87: '🛋️', 88: '🚗'
+};
+
+const CATEGORY_ICONS = {
+    'غسيل': '🧺',
+    'كي': '♨️',
+    'كوي': '♨️',
+    'تنظيف': '🧼',
+    'خدمات': '✨',
+    'مفروشات': '🛋️'
+};
+
+function getProductIcon(product) {
+    return product.icon ||
+        PRODUCT_ICONS[product.id] ||
+        CATEGORY_ICONS[product.category] ||
+        '🧺';
+}
+
+function getProductImage(product) {
+
+    const image = String(product.image || '');
+
+    if (image.startsWith('data:') || image.startsWith('http')) {
+        return image;
+    }
+
+    if (Number(product.id) <= 1000) {
+        return `images/${product.id}.jpg`;
+    }
+
+    return '';
+}
+
+function productImageFallback(img, icon) {
+
+    if (!img.dataset.triedPng && /\.jpg$/i.test(img.src)) {
+        img.dataset.triedPng = '1';
+        img.src = img.src.replace(/\.jpg$/i, '.png');
+        return;
+    }
+
+    img.parentNode.innerHTML = '<span>' + icon + '</span>';
+}
+
+
+
 function renderProducts(productList = products) {
 
     const grid = document.getElementById('productsGrid');
@@ -2327,26 +2384,21 @@ function renderProducts(productList = products) {
     (productNamesEn[product.id] || product.nameEn || product.name) :
     product.name;
 
-        btn.innerHTML = `
+                btn.innerHTML = `
 
             <div class="icon">
 
                 ${
-                    product.image
+                    getProductImage(product)
 
-                    ? `
-                        <img
-                            src="${product.image}"
+                    ? `<img
+                            src="${getProductImage(product)}"
                             alt="${productName}"
                             class="product-image"
-                        >
-                    `
+                            loading="lazy"
+                            onerror="productImageFallback(this, '${getProductIcon(product)}')">`
 
-                    : `
-                        <span>
-                            ${product.icon || ''}
-                        </span>
-                    `
+                    : `<span>${getProductIcon(product)}</span>`
                 }
 
             </div>
@@ -2356,6 +2408,7 @@ function renderProducts(productList = products) {
                 class="name"
                 data-ar="${product.name}"
                 data-en="${productNamesEn[product.id] || product.nameEn || product.name}">
+                ${productName}
             </div>
 
 
@@ -9958,8 +10011,8 @@ function openPaymentMethodModal() {
                 <!-- الاشتراك -->
 
                 <button
-                    class="payment-method subscription"
-                    onclick="selectPaymentMethod('subscription')">
+        class="payment-method subscription"
+        onclick="selectPaymentMethod('subscription')">
 
                     <span>
                         🎫
@@ -9976,11 +10029,11 @@ function openPaymentMethodModal() {
                 </button>
 
 
-                <!-- دفع كامل -->
+<!-- دفع كامل -->
 
                 <button
-                    class="payment-method full"
-                    onclick="selectPaymentMethod('full')">
+         class="payment-method full"
+             onclick="selectPaymentMethod('full')">
 
                     <span>
                         💰
@@ -9997,23 +10050,23 @@ function openPaymentMethodModal() {
                 </button>
 
 
-                <!-- دفع جزئي -->
+<!-- دفع جزئي -->
 
-                <button
-                    class="payment-method partial"
+<button
+        class="payment-method partial"
                     onclick="selectPaymentMethod('partial')">
 
                     <span>
                         💳💵
                     </span>
 
-                    <strong>
-                        دفع جزئي
-                    </strong>
+<strong>
+دفع جزئي
+</strong>
 
-                    <small>
-                        شبكة + كاش
-                    </small>
+<small>
+شبكة + كاش
+</small>
 
                 </button>
 
@@ -10551,7 +10604,7 @@ font-weight:bold;
 color:#0284C7;
 ">
 
-                    المجموع: 0.00 ${settings.currency}
+      المجموع: 0.00 ${settings.currency}
 
 </div>
 
@@ -10577,15 +10630,15 @@ onclick="closePartialPaymentModal()">
 
         `;
         
-        document.body.appendChild(modal);
+document.body.appendChild(modal);
         
         
-        const networkInput =
+const networkInput =
             document.getElementById(
                 "partialNetworkAmount"
             );
         
-        const cashInput =
+const cashInput =
             document.getElementById(
                 "partialCashAmount"
             );
@@ -10707,13 +10760,9 @@ function completePartialPayment() {
         alert(
 
             `❌ المبلغ غير مطابق\n\n` +
-
             `المطلوب: ${remaining.toFixed(2)} ${settings.currency}\n` +
-
             `شبكة: ${network.toFixed(2)} ${settings.currency}\n` +
-
             `كاش: ${cash.toFixed(2)} ${settings.currency}\n\n` +
-
             `المجموع: ${paidAmount.toFixed(2)} ${settings.currency}`
 
         );
@@ -10747,26 +10796,26 @@ function completePartialPayment() {
 
         walletTransactions.push({
 
-            id:
-                Date.now(),
+id:
+Date.now(),
 
-            customerId:
-                invoice.customerId,
+customerId:
+invoice.customerId,
 
             invoiceNo:
                 invoice.invoiceNo,
 
-            type:
-                "دفع فاتورة",
+type:
+"دفع فاتورة",
 
             amount:
                 network,
 
-            paymentMethod:
-                "شبكة",
+paymentMethod:
+"شبكة",
 
-            note:
-                "دفع جزئي - شبكة",
+note:
+"دفع جزئي - شبكة",
 
             date:
                 new Date().toISOString()
@@ -10836,11 +10885,8 @@ function completePartialPayment() {
     alert(
 
         `✅ تم تسجيل الدفع بنجاح\n\n` +
-
         `💳 شبكة: ${network.toFixed(2)} ${settings.currency}\n` +
-
         `💵 كاش: ${cash.toFixed(2)} ${settings.currency}\n\n` +
-
         `💰 الإجمالي: ${paidAmount.toFixed(2)} ${settings.currency}`
 
     );
@@ -10961,15 +11007,15 @@ function showPaymentMethodOptions(invoice) {
         <button
             id="paymentSubscriptionBtn"
             style="
-                width:100%;
+width:100%;
                 padding:15px;
-                margin:7px 0;
+margin:7px 0;
                 border:none;
-                border-radius:12px;
+border-radius:12px;
                 background:#7C3AED;
-                color:white;
+color:white;
                 font-size:17px;
-                font-weight:bold;
+font-weight:bold;
                 cursor:pointer;
             "
         >
@@ -10979,15 +11025,15 @@ function showPaymentMethodOptions(invoice) {
         <button
             id="paymentFullBtn"
             style="
-                width:100%;
+width:100%;
                 padding:15px;
-                margin:7px 0;
+margin:7px 0;
                 border:none;
-                border-radius:12px;
+border-radius:12px;
                 background:#0284C7;
-                color:white;
+color:white;
                 font-size:17px;
-                font-weight:bold;
+font-weight:bold;
                 cursor:pointer;
             "
         >
@@ -10997,15 +11043,15 @@ function showPaymentMethodOptions(invoice) {
         <button
             id="paymentPartialBtn"
             style="
-                width:100%;
+width:100%;
                 padding:15px;
-                margin:7px 0;
+margin:7px 0;
                 border:none;
-                border-radius:12px;
+border-radius:12px;
                 background:#D97706;
-                color:white;
+color:white;
                 font-size:17px;
-                font-weight:bold;
+font-weight:bold;
                 cursor:pointer;
             "
         >
@@ -11017,15 +11063,15 @@ function showPaymentMethodOptions(invoice) {
         <button
             id="paymentCancelBtn"
             style="
-                width:100%;
+width:100%;
                 padding:12px;
-                margin-top:15px;
+margin-top:15px;
                 border:none;
-                border-radius:12px;
+border-radius:12px;
                 background:#E5E7EB;
-                color:#374151;
+color:#374151;
                 font-size:16px;
-                font-weight:bold;
+font-weight:bold;
                 cursor:pointer;
             "
         >
@@ -11543,7 +11589,7 @@ function renderSubscriptionPlans() {
         settings.subscriptionPlans.length === 0
     ) {
         
-        settings.subscriptionPlans = [
+settings.subscriptionPlans = [
             
             {
                 id: 1,
@@ -12377,31 +12423,31 @@ function filterCustomerInvoices(customerId) {
 
 function syncGlobalData() {
     
-    window.customers =
+window.customers =
         customers;
     
     window.invoices =
         invoices;
     
-    window.products =
+window.products =
         products;
     
     window.subscriptions =
         subscriptions;
     
-    window.settings =
+window.settings =
         settings;
     
     window.archive =
         archive;
     
-    window.walletTransactions =
+window.walletTransactions =
         walletTransactions;
     
     window.revenues =
         revenues;
     
-    window.archiveSubscriptions =
+window.archiveSubscriptions =
         archiveSubscriptions;
 }
 
