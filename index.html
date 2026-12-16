@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إدارة المغاسل </title>
     <link rel="stylesheet" href="style.css">
+    
+<link rel="preload" href="script.js" as="script">
+<link rel="modulepreload" href="firebase.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js">
    
 </head>
 <body>
@@ -247,7 +253,7 @@
     🎫 نوع الاشتراك
        </label>
 
-                <div class="subscription-plan-box">
+<div class="subscription-plan-box">
 
                     <span>🎟️</span>
 
@@ -263,7 +269,7 @@
                 </div>
 
             </div>
-            <div class="subscription-add-actions">
+<div class="subscription-add-actions">
 
  <button
     type="button"
@@ -350,7 +356,7 @@
                 </div>
             </div>
 
-            <!-- DASHBOARD SECTION -->
+
             <div id="dashboard" class="section active">
                 <div class="stats-grid">
                     <div class="stat-card">
@@ -2116,7 +2122,7 @@ border-radius:8px;
 </div>
 
 
-<!-- الكاميرا -->
+
 
 <div id="reader"
 style="
@@ -2129,7 +2135,7 @@ overflow:hidden;
 </div>
 
 
-<!-- فاصل -->
+
 
 <div style="
 display:flex;
@@ -2163,7 +2169,7 @@ font-size:13px;
 </div>
 
 
-<!-- إدخال الرقم -->
+
 
 <input
 type="text"
@@ -2190,7 +2196,7 @@ margin-bottom:10px;
 ">
 
 
-<!-- فتح الفاتورة -->
+
 
 <button
 type="button"
@@ -2212,7 +2218,7 @@ data-en="🔎 Open Invoice">
 </button>
 
 
-<!-- إغلاق -->
+
 
 <button
 type="button"
@@ -2325,9 +2331,9 @@ data-en="Close">
 </div>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script async src="https://unpkg.com/html5-qrcode"></script>
 <script src="import-data.js"></script>
 <script type="module" src="firebase.js"></script>
 <script type="module" src="firebase-bridge.js"></script>
@@ -2336,9 +2342,7 @@ data-en="Close">
 
 
 <script>
-/* =========================================================
-   إغلاق جميع النوافذ عند الضغط خارج محتواها
-   ========================================================= */
+
 
 (function () {
 
