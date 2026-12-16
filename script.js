@@ -2921,6 +2921,19 @@ function getActiveSubscription(customerId) {
 }
 
 
+
+
+function getDeliveryAmount() {
+    
+    const hasDelivery =
+        cart.some(item => item.deliveryType === 'توصيل');
+    
+    return hasDelivery ?
+        (Number(deliveryFee) || 0) :
+        0;
+}
+
+
 function calculateTotal() {
 
 const subtotal =
@@ -3048,9 +3061,8 @@ const tax =
     taxableAmount * taxRate;
 
 
-
 const deliveryTotal =
-    Number(deliveryFee) || 0;
+    getDeliveryAmount();
 
 
 const total =
