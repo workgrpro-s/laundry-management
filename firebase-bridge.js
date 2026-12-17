@@ -50,8 +50,6 @@ function getCurrentBranch() {
 }
 
 
-
-
 function getDataPath(key) {
 
     const branchUID =
@@ -65,8 +63,6 @@ function getDataPath(key) {
 }
 
 
-
-
 function getBranchDataPath() {
 
     const branchUID =
@@ -78,8 +74,6 @@ function getBranchDataPath() {
     );
 
 }
-
-
 
 
 function clearOldLocalData() {
@@ -97,8 +91,6 @@ function clearOldLocalData() {
 }
 
 
-
-
 async function loadLaundryData() {
 
     if (!currentUID) {
@@ -111,16 +103,13 @@ async function loadLaundryData() {
 
 
     currentBranchUID =
-        getCurrentBranch();
-
-
+    getCurrentBranch();
+        
     const dataRef =
         ref(
             db,
             getBranchDataPath()
         );
-
-
     const snapshot =
         await get(dataRef);
 
@@ -140,7 +129,6 @@ async function loadLaundryData() {
 
     const data =
         snapshot.val();
-
     Object.keys(data).forEach(key => {
 
         try {
@@ -171,8 +159,6 @@ async function loadLaundryData() {
     );
 
 }
-
-
 
 
 async function saveKeyToFirebase(
@@ -234,8 +220,6 @@ async function saveKeyToFirebase(
     }
 
 }
-
-
 
 
 window.saveAllToFirebase =
@@ -427,8 +411,6 @@ Storage.prototype.removeItem =
         });
 
     };
-
-
 
 
 //// خاص في تشغيل السكربت
@@ -623,3 +605,30 @@ window.reloadBranchData =
         );
 
     };
+    
+    
+    window.publishPublicInvoice = async function(token, data) {
+    
+    if (!token || !data) {
+        return false;
+    }
+    
+    try {
+        
+        await set(
+            ref(db, `publicInvoices/${token}`),
+            data
+        );
+        
+        return true;
+        
+    } catch (error) {
+        
+        console.error(
+            "Public invoice publish error:",
+            error
+        );
+        
+        return false;
+    }
+};
