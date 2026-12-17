@@ -3351,12 +3351,7 @@ const amountBeforeTax =
 const tax =
     amountBeforeTax * taxRate;
 
-const delivery =
-    deliveryType === 'توصيل' ?
-    Number(
-        document.getElementById('deliveryFeeInput')?.value || 0
-    ) :
-    0;
+const delivery = getDeliveryAmount();
 
 const invoiceAmountBeforeSubscription =
     amountBeforeTax +
@@ -3517,6 +3512,7 @@ const invoice = {
     
     invoiceNo,
     barcode: invoiceNo,
+    publicToken: newPublicToken(),
     storeName: (settings.storeName || "").trim(),
 
     
@@ -3554,7 +3550,8 @@ const invoice = {
     subscriptionId: activeSub ? activeSub.id : null,
     subscriptionDiscount,
     tax,
-    deliveryFee: Number(deliveryFee) || 0,
+    deliveryFee: delivery,
+    deliveryType: delivery > 0 ? 'توصيل' : 'استلام',
     deliveryType,
     walletUsed,
     total,
@@ -3651,6 +3648,8 @@ else if (difference < 0) {
 
     saveData();
     showReceipt(invoice);
+  invoices.push(invoice);
+    publishInvoice(invoice);
 
     cart=[];
 
@@ -4303,6 +4302,92 @@ if (invoice.subscriptionId && invoice.subscriptionDiscount > 0) {
     alert("تم نقل الفاتورة للأرشيف");
 }
 
+
+
+
+function newPublicToken() {
+    
+    const bytes = new Uint8Array(12);
+    
+    crypto.getRandomValues(bytes);
+    
+    return Array.from(
+        bytes,
+        b => b.toString(16).padStart(2, '0')
+    ).join('');
+}
+
+function getInvoiceUrl(token) {
+    
+    return new URL('invoice.html', window.location.href).href +
+        '?t=' + token;
+}
+
+
+function buildPublicInvoice(invoice) {
+    
+    return {
+        
+        uid: window.currentLaundryUID || '',
+        
+        invoiceNo: invoice.invoiceNo || '',
+        date: invoice.date || '',
+        customerName: invoice.customerName || '',
+        
+        store: {
+            name: (settings.storeName || '').trim(),
+            phone: settings.storePhone || '',
+            address: settings.storeAddress || '',
+            vat: settings.vatNumber || ''
+        },
+        
+        items: (invoice.items || []).map(item => ({
+            name: item.name || '',
+            serviceType: item.serviceType || '',
+            urgency: item.urgency || '',
+            shemaghStyle: item.shemaghStyle || '',
+            qty: Number(item.qty) || 0,
+            price: Number(item.price) || 0,
+            unit: item.unit || ''
+        })),
+        
+        subtotal: Number(invoice.subtotal) || 0,
+        discount: Number(invoice.discount) || 0,
+        pointsDiscount: Number(invoice.pointsDiscount) || 0,
+        subscriptionDiscount: Number(invoice.subscriptionDiscount) || 0,
+        tax: Number(invoice.tax) || 0,
+        taxRate: Number(settings.taxRate) || 0,
+        deliveryFee: Number(invoice.deliveryFee) || 0,
+        total: Number(invoice.total) || 0,
+        
+        paid: Number(invoice.paid) || 0,
+        remaining: Number(invoice.remaining) || 0,
+        paymentStatus: invoice.paymentStatus || '',
+        paymentMethod: invoice.paymentMethod || '',
+        status: invoice.status || '',
+        
+        pointsEarned: Number(invoice.pointsEarned) || 0,
+        currency: settings.currency || ''
+    };
+}
+
+async function publishInvoice(invoice) {
+    
+    if (
+        !invoice ||
+        !invoice.publicToken ||
+        typeof window.publishPublicInvoice !== 'function'
+    ) {
+        return;
+    }
+    
+    await window.publishPublicInvoice(
+        invoice.publicToken,
+        buildPublicInvoice(invoice)
+    );
+}
+
+
 // ================ RECEIPTS & WHATSAPP ===============
 function showReceipt(invoice) {
 
@@ -4945,17 +5030,19 @@ ${invoice.pointsEarned > 0 ? `
     document.getElementById("invoiceQR").innerHTML = "";
 
 
-    new QRCode(
+        new QRCode(
         document.getElementById("invoiceQR"),
         {
-            text: invoice.barcode || "",
-            width: 90,
-            height: 90,
+            text: invoice.publicToken ?
+                getInvoiceUrl(invoice.publicToken) :
+                (invoice.barcode || ""),
+            width: 120,
+            height: 120,
             colorDark: "#000",
-            colorLight: "#fff"
+            colorLight: "#fff",
+            correctLevel: QRCode.CorrectLevel.L
         }
     );
-
 
     const whatsappBtn =
         document.getElementById("whatsappBtn");
