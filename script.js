@@ -4388,6 +4388,57 @@ async function publishInvoice(invoice) {
 }
 
 
+
+
+
+function renderInvoiceQR(invoice) {
+    
+    const QR_SIZE = 110;
+    
+    const target = document.getElementById('invoiceQR');
+    
+    if (!target) {
+        return;
+    }
+    
+    target.innerHTML = '';
+    
+    const text = invoice.publicToken ?
+        getInvoiceUrl(invoice.publicToken) :
+        (invoice.barcode || '');
+    
+    try {
+        
+        const temp = document.createElement('div');
+        
+        new QRCode(temp, {
+            text: text,
+            width: QR_SIZE,
+            height: QR_SIZE,
+            colorDark: '#000',
+            colorLight: '#fff',
+            correctLevel: QRCode.CorrectLevel.L
+        });
+        
+        const canvas = temp.querySelector('canvas');
+        
+        const img = document.createElement('img');
+        
+        img.width = QR_SIZE;
+        img.height = QR_SIZE;
+        img.alt = 'QR';
+        img.src = canvas.toDataURL('image/png');
+        
+        target.appendChild(img);
+        
+    } catch (error) {
+        
+        console.error('QR error:', error);
+        
+        target.textContent = text;
+    }
+}
+
 // ================ RECEIPTS & WHATSAPP ===============
 function showReceipt(invoice) {
 
@@ -5030,19 +5081,7 @@ ${invoice.pointsEarned > 0 ? `
     document.getElementById("invoiceQR").innerHTML = "";
 
 
-        new QRCode(
-        document.getElementById("invoiceQR"),
-        {
-            text: invoice.publicToken ?
-                getInvoiceUrl(invoice.publicToken) :
-                (invoice.barcode || ""),
-            width: 120,
-            height: 120,
-            colorDark: "#000",
-            colorLight: "#fff",
-            correctLevel: QRCode.CorrectLevel.L
-        }
-    );
+        renderInvoiceQR(invoice);
 
     const whatsappBtn =
         document.getElementById("whatsappBtn");
