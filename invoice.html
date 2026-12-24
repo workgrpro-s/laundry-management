@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>تفاصيل الفاتورة</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, rgba(15, 118, 110, .10), rgba(2, 132, 199, .10)), #F8FAFC;
+    color: #334155;
+    min-height: 100vh;
+}
+
+.wrap { max-width: 480px; margin: 0 auto; }
+
+.card {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .10);
+}
+
+.store { text-align: center; padding-bottom: 14px; border-bottom: 2px dashed #CBD5E1; margin-bottom: 14px; }
+.store .icon { font-size: 34px; }
+.store h1 { margin: 4px 0; font-size: 22px; color: #0F766E; }
+.store small { display: block; color: #64748B; font-size: 13px; line-height: 1.8; }
+
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px; }
+.row span:first-child { color: #64748B; }
+.row strong { color: #0F172A; text-align: left; word-break: break-word; }
+
+.section-title { margin: 16px 0 6px; font-size: 13px; font-weight: bold; color: #0F766E; }
+
+.item { padding: 10px 0; border-bottom: 1px solid #E2E8F0; }
+.item:last-child { border-bottom: 0; }
+.item-top { display: flex; justify-content: space-between; gap: 10px; font-weight: bold; color: #0F172A; }
+.item-sub { font-size: 12px; color: #64748B; margin-top: 3px; line-height: 1.7; }
+
+.totals { margin-top: 10px; padding-top: 8px; border-top: 2px solid #E2E8F0; }
+.discount strong { color: #15803D; }
+
+.final {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 14px;
+    background: #F0FDFA;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0F766E;
+}
+
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+.badge.paid { background: #DCFCE7; color: #166534; }
+.badge.unpaid { background: #FEE2E2; color: #991B1B; }
+.badge.state { background: #E0F2FE; color: #075985; }
+
+.points {
+    margin-top: 14px;
+    padding: 10px;
+    background: #FFFBEB;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #92400E;
+}
+
+.thanks { text-align: center; margin-top: 16px; font-size: 13px; color: #64748B; }
+
+.message { text-align: center; padding: 40px 10px; color: #64748B; line-height: 1.9; }
+.message .big { font-size: 40px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+    <div class="card" id="card">
+        <div class="message">جاري تحميل الفاتورة...</div>
+    </div>
+</div>
+
+<script>
+const DB_URL = "https://laundry-management-ef4f9-default-rtdb.firebaseio.com";
+
+const STATUS_TEXT = {
+    received: "تم الاستلام",
+    washing: "قيد الغسيل",
+    ironing: "قيد الكوي",
+    ready: "جاهزة للاستلام",
+    delivered: "تم التسليم"
+};
+
+const card = document.getElementById("card");
+
+function esc(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function showMessage(icon, text) {
+    card.innerHTML = `<div class="message"><div class="big">${icon}</div>${text}</div>`;
+}
+
+function money(value, currency) {
+    return Number(value || 0).toFixed(2) + " " + esc(currency);
+}
+
+function row(label, value, cls) {
+    return `<div class="row ${cls || ""}"><span>${label}</span><strong>${value}</strong></div>`;
+}
+
+function render(d) {
+
+    const cur = d.currency || "ر.س";
+    const store = d.store || {};
+
+    const dateText = d.date
+        ? new Date(d.date).toLocaleString("ar-SA")
+        : "-";
+
+    const items = (d.items || []).map(item => {
+
+        const qty = Number(item.qty) || 0;
+        const price = Number(item.price) || 0;
+        const isArea = item.unit === "م²" || item.unit === "متر";
+        const qtyText = isArea
+            ? qty.toFixed(2).replace(/\.?0+$/, "") + " م²"
+            : "× " + Math.round(qty);
+
+        const details = [
+            item.serviceType,
+            item.urgency,
+            item.shemaghStyle
+        ].filter(Boolean).join(" • ");
+
+        return `
+            <div class="item">
+                <div class="item-top">
+                    <span>${esc(item.name)} <small>${qtyText}</small></span>
+                    <span>${(price * qty).toFixed(2)}</span>
+                </div>
+                <div class="item-sub">
+                    ${details ? esc(details) + "<br>" : ""}
+                    ${price.toFixed(2)} ${esc(cur)}
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    const totals = [
+        row("الإجمالي الفرعي", money(d.subtotal, cur)),
+        d.discount > 0 ? row("الخصم", "- " + money(d.discount, cur), "discount") : "",
+        d.pointsDiscount > 0 ? row("خصم النقاط", "- " + money(d.pointsDiscount, cur), "discount") : "",
+        d.subscriptionDiscount > 0 ? row("خصم الاشتراك", "- " + money(d.subscriptionDiscount, cur), "discount") : "",
+        row("الضريبة (" + (Number(d.taxRate) || 0) + "%)", money(d.tax, cur)),
+        d.deliveryFee > 0 ? row("🚚 التوصيل", money(d.deliveryFee, cur)) : ""
+    ].join("");
+
+    const paid = d.paymentStatus === "مدفوعة" || Number(d.remaining) <= 0;
+
+    const payment = [
+        row("حالة الدفع", `<span class="badge ${paid ? "paid" : "unpaid"}">${paid ? "✅ مدفوعة" : "غير مدفوعة"}</span>`),
+        d.paymentMethod ? row("طريقة الدفع", esc(d.paymentMethod)) : "",
+        !paid ? row("المتبقي", money(d.remaining, cur)) : ""
+    ].join("");
+
+    const stateText = STATUS_TEXT[d.status];
+
+    card.innerHTML = `
+        <div class="store">
+            <div class="icon">🧺</div>
+            <h1>${esc(store.name || "فاتورة")}</h1>
+            ${store.phone ? `<small>📞 ${esc(store.phone)}</small>` : ""}
+            ${store.address ? `<small>📍 ${esc(store.address)}</small>` : ""}
+            ${store.vat ? `<small>الرقم الضريبي: ${esc(store.vat)}</small>` : ""}
+        </div>
+
+        ${row("رقم الفاتورة", esc(d.invoiceNo))}
+        ${row("التاريخ", esc(dateText))}
+        ${row("العميل", esc(d.customerName || "-"))}
+        ${stateText ? row("حالة الطلب", `<span class="badge state">${stateText}</span>`) : ""}
+
+        <div class="section-title">الأصناف</div>
+        ${items || `<div class="item-sub">لا توجد أصناف</div>`}
+
+        <div class="totals">${totals}</div>
+
+        <div class="final">
+            <span>الإجمالي النهائي</span>
+            <span>${money(d.total, cur)}</span>
+        </div>
+
+        <div class="section-title">الدفع</div>
+        ${payment}
+
+        ${d.pointsEarned > 0
+            ? `<div class="points">⭐ حصلت على <b>${esc(d.pointsEarned)}</b> نقطة من هذه الفاتورة</div>`
+            : ""}
+
+        <div class="thanks">شكراً لتعاملكم معنا 🙏</div>
+    `;
+
+    document.title = "فاتورة " + (d.invoiceNo || "");
+}
+
+async function load() {
+
+    const token = new URLSearchParams(location.search).get("t") || "";
+
+    if (!/^[a-f0-9]{24}$/i.test(token)) {
+        showMessage("🔗", "رابط الفاتورة غير صحيح.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${DB_URL}/publicInvoices/${token}.json`);
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data) {
+            showMessage("🔍", "الفاتورة غير موجودة أو تم حذفها.");
+            return;
+        }
+
+        render(data);
+
+    } catch (error) {
+        console.error(error);
+        showMessage("⚠️", "تعذر تحميل الفاتورة. تأكد من الاتصال وحاول مرة أخرى.");
+    }
+}
+
+load();
+</script>
+
+</body>
+</html>
