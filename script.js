@@ -3648,7 +3648,7 @@ else if (difference < 0) {
 
     saveData();
     showReceipt(invoice);
-  invoices.push(invoice);
+  
     publishInvoice(invoice);
 
     cart=[];
